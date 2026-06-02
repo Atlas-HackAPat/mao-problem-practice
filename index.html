@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Problem Bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=JetBrains+Mono:wght@300;400;500;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="noise-overlay"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-sigil">⟨PB⟩</div>
+        <div class="brand-text">
+          <span class="brand-title">Problem Bank</span>
+          <span class="brand-sub">Competition Mathematics</span>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <button class="nav-tab active" data-tab="practice"><span class="tab-icon">◈</span> Practice</button>
+        <button class="nav-tab" data-tab="history"><span class="tab-icon">◇</span> History</button>
+      </nav>
+      <div class="score-panel">
+        <div class="score-inner">
+          <div class="score-ring">
+            <svg viewBox="0 0 44 44" class="ring-svg">
+              <circle cx="22" cy="22" r="18" class="ring-bg"/>
+              <circle cx="22" cy="22" r="18" class="ring-fill" id="ringFill"/>
+            </svg>
+            <span class="score-number" id="scoreDisplay">0</span>
+          </div>
+          <div class="score-meta">
+            <span class="score-label">SCORE</span>
+            <span class="score-streak" id="streakDisplay">— streak</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TAB: PRACTICE -->
+  <section id="tab-practice" class="tab-section active">
+
+    <!-- VIEW: Topics -->
+    <div id="view-topics" class="view active">
+      <div class="view-hero">
+        <h2 class="view-heading">Select a Topic</h2>
+        <p class="view-sub">Choose a competition area to begin solving problems</p>
+      </div>
+      <div class="topics-grid">
+        <button class="topic-card" data-topic="Theta">
+          <div class="topic-glyph">Θ</div>
+          <div class="topic-details">
+            <span class="topic-name">Theta</span>
+            <span class="topic-desc">General Mathematics</span>
+          </div>
+          <div class="topic-stats"><span class="topic-prob-count" id="tc-Theta">— problems</span></div>
+          <div class="card-arrow">⟶</div>
+        </button>
+        <button class="topic-card" data-topic="Alpha">
+          <div class="topic-glyph">Α</div>
+          <div class="topic-details">
+            <span class="topic-name">Alpha</span>
+            <span class="topic-desc">Algebra &amp; Number Theory</span>
+          </div>
+          <div class="topic-stats"><span class="topic-prob-count" id="tc-Alpha">— problems</span></div>
+          <div class="card-arrow">⟶</div>
+        </button>
+        <button class="topic-card" data-topic="Mu">
+          <div class="topic-glyph">Μ</div>
+          <div class="topic-details">
+            <span class="topic-name">Mu</span>
+            <span class="topic-desc">Calculus &amp; Analysis</span>
+          </div>
+          <div class="topic-stats"><span class="topic-prob-count" id="tc-Mu">— problems</span></div>
+          <div class="card-arrow">⟶</div>
+        </button>
+        <button class="topic-card" data-topic="Stats">
+          <div class="topic-glyph">Σ</div>
+          <div class="topic-details">
+            <span class="topic-name">Stats</span>
+            <span class="topic-desc">Probability &amp; Statistics</span>
+          </div>
+          <div class="topic-stats"><span class="topic-prob-count" id="tc-Stats">— problems</span></div>
+          <div class="card-arrow">⟶</div>
+        </button>
+        <button class="topic-card" data-topic="AMC">
+          <div class="topic-glyph">⬡</div>
+          <div class="topic-details">
+            <span class="topic-name">AMC</span>
+            <span class="topic-desc">AMC 8 / 10 / 12</span>
+          </div>
+          <div class="topic-stats"><span class="topic-prob-count" id="tc-AMC">— problems</span></div>
+          <div class="card-arrow">⟶</div>
+        </button>
+        <button class="topic-card" data-topic="AIME">
+          <div class="topic-glyph">✦</div>
+          <div class="topic-details">
+            <span class="topic-name">AIME</span>
+            <span class="topic-desc">Invitational Exam</span>
+          </div>
+          <div class="topic-stats"><span class="topic-prob-count" id="tc-AIME">— problems</span></div>
+          <div class="card-arrow">⟶</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- VIEW: Problem List -->
+    <div id="view-problem-list" class="view">
+      <div class="view-nav-bar">
+        <button class="back-btn" id="backToTopics">← Topics</button>
+        <div class="breadcrumb"><span id="listTopicName">—</span><span class="crumb-sep">/</span><span>Problems</span></div>
+      </div>
+      <div class="problem-list-header">
+        <h2 id="listHeading">Problems</h2>
+        <p id="listSubheading" class="list-sub"></p>
+      </div>
+      <div class="problem-list" id="problemList"></div>
+    </div>
+
+    <!-- VIEW: Solver -->
+    <div id="view-solver" class="view">
+      <div class="view-nav-bar">
+        <button class="back-btn" id="backToList">← Problem List</button>
+        <div class="breadcrumb"><span id="solverTopic">—</span><span class="crumb-sep">/</span><span id="solverProbNum">—</span></div>
+      </div>
+      <div class="solver-layout">
+        <div class="solver-left">
+          <div class="panel-label">Problem</div>
+          <div class="problem-panel" id="problemPanel"></div>
+        </div>
+        <div class="solver-right">
+          <div class="answer-panel" id="answerPanel">
+            <div class="panel-label">Your Answer</div>
+            <div class="attempts-row" id="attemptsRow">
+              <div class="attempt-dot active" id="dot1"></div>
+              <div class="attempt-dot" id="dot2"></div>
+              <span class="attempts-label" id="attemptsLabel">2 attempts remaining</span>
+            </div>
+            <div class="answer-input-wrap">
+              <input type="text" id="answerInput" class="answer-input" placeholder="Enter your answer…" autocomplete="off" spellcheck="false" />
+              <button class="submit-btn" id="submitBtn">Submit</button>
+            </div>
+            <div class="feedback-box" id="feedbackBox"></div>
+          </div>
+          <div class="solution-panel hidden" id="solutionPanel">
+            <div class="panel-label">Solution</div>
+            <div class="solution-content" id="solutionContent"></div>
+          </div>
+          <div class="next-row hidden" id="nextRow">
+            <button class="next-btn" id="nextProblemBtn">Next Problem →</button>
+            <button class="back-list-btn" id="backToListFromSolver">← Back to List</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- TAB: HISTORY -->
+  <section id="tab-history" class="tab-section">
+    <div class="view-hero">
+      <h2 class="view-heading">History</h2>
+      <p class="view-sub">Problems you've attempted this session</p>
+    </div>
+    <div class="history-stats-bar">
+      <div class="hstat"><span class="hstat-val" id="hstat-total">0</span><span class="hstat-lbl">Attempted</span></div>
+      <div class="hstat"><span class="hstat-val" id="hstat-correct">0</span><span class="hstat-lbl">Correct</span></div>
+      <div class="hstat"><span class="hstat-val" id="hstat-first">0</span><span class="hstat-lbl">First Try</span></div>
+      <div class="hstat"><span class="hstat-val" id="hstat-score">0</span><span class="hstat-lbl">Total Points</span></div>
+    </div>
+    <div class="history-empty" id="historyEmpty">
+      <div class="empty-glyph">◌</div>
+      <p>No problems attempted yet.<br/>Start practicing to build your history.</p>
+    </div>
+    <div class="history-table-wrap" id="historyTableWrap" style="display:none">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>No.</th><th>Topic</th><th>Problem</th><th>Result</th><th>Points</th><th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+    <div class="history-clear-row" id="historyClearRow" style="display:none">
+      <button class="clear-btn" id="clearHistoryBtn">Clear History</button>
+    </div>
+  </section>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
