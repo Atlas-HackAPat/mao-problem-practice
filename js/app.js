@@ -30,12 +30,12 @@
 
 // ── CONFIG ─────────────────────────────────
 const TOPICS = [
-  { id: 'Theta', glyph: 'Θ', desc: 'General Mathematics'      },
-  { id: 'Alpha', glyph: 'Α', desc: 'Algebra & Number Theory'   },
-  { id: 'Mu',    glyph: 'Μ', desc: 'Calculus & Analysis'       },
+  { id: 'Theta', glyph: 'Θ', desc: 'Geo # & Algebra 2'      },
+  { id: 'Alpha', glyph: 'Α', desc: 'Precalculus'   },
+  { id: 'Mu',    glyph: 'Μ', desc: 'Calculus'       },
   { id: 'Stats', glyph: 'Σ', desc: 'Probability & Statistics'  },
-  { id: 'AMC',   glyph: '⬡', desc: 'AMC 8 / 10 / 12'          },
-  { id: 'AIME',  glyph: '✦', desc: 'Invitational Exam'         },
+  { id: 'AMC',   glyph: '⬡', desc: 'AMC 10 / 12'          },
+  { id: 'AIME',  glyph: '✦', desc: 'AMC Qual Test'         },
 ];
 
 const IMG_EXTS      = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'];
